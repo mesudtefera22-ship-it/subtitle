@@ -1,0 +1,74 @@
+<Window x:Class="SubtitleOverlay.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Subtitle Overlay" Width="480" SizeToContent="Height" MaxHeight="900" ResizeMode="CanMinimize"
+        Background="#F4F5F7" FontFamily="Segoe UI" FontSize="13">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16" >
+            <TextBlock Text="Subtitle Overlay" FontSize="20" FontWeight="SemiBold"/>
+            <TextBlock x:Name="Status" Text="Idle" Foreground="#555" Margin="0,2,0,12" TextWrapping="Wrap"/>
+
+            <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock x:Name="SubFile" Text="No subtitle loaded" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                <Button Grid.Column="1" Content="Load subtitle..." Padding="12,5" Click="LoadSubtitle_Click"/>
+            </Grid>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <Button x:Name="StartBtn" Content="Start overlay" Padding="16,6" Click="Start_Click" FontWeight="SemiBold"/>
+                <Button x:Name="HideBtn" Content="Hide / show (Ctrl+Alt+H)" Padding="12,6" Margin="8,0,0,0" Click="Hide_Click"/>
+            </StackPanel>
+
+            <GroupBox Header="Playback source" Padding="8" Margin="0,4">
+                <StackPanel>
+                    <ComboBox x:Name="SourceBox" SelectionChanged="SourceChanged"/>
+                    <StackPanel x:Name="ManualPanel" Orientation="Horizontal" Margin="0,8,0,0" Visibility="Collapsed">
+                        <TextBox x:Name="ManualTime" Width="90" Text="0:00:00" VerticalContentAlignment="Center"/>
+                        <Button Content="Set" Padding="10,3" Margin="6,0,0,0" Click="ManualSet_Click"/>
+                        <Button Content="Run / stop" Padding="10,3" Margin="6,0,0,0" Click="ManualToggle_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Subtitle delay (Ctrl+Alt+Left / Right = 0.5 s)" Padding="8" Margin="0,4">
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="-0.5" Width="48" Click="Delay_Click" Tag="-0.5"/>
+                    <Button Content="-0.1" Width="48" Margin="4,0,0,0" Click="Delay_Click" Tag="-0.1"/>
+                    <TextBlock x:Name="DelayText" Text="0.0 s" Width="70" TextAlignment="Center" VerticalAlignment="Center"/>
+                    <Button Content="+0.1" Width="48" Click="Delay_Click" Tag="0.1"/>
+                    <Button Content="+0.5" Width="48" Margin="4,0,0,0" Click="Delay_Click" Tag="0.5"/>
+                    <Button Content="Reset" Width="52" Margin="12,0,0,0" Click="Delay_Click" Tag="reset"/>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Appearance" Padding="8" Margin="0,4">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                    <TextBlock Text="Font" Margin="0,4"/><ComboBox x:Name="FontBox" Grid.Column="1" Margin="0,2" SelectionChanged="Appearance_Changed"/>
+                    <TextBlock Grid.Row="1" Text="Size" Margin="0,4"/><Slider x:Name="SizeS" Grid.Row="1" Grid.Column="1" Minimum="14" Maximum="110" ValueChanged="Appearance_Changed"/>
+                    <TextBlock Grid.Row="2" Text="Color" Margin="0,4"/><ComboBox x:Name="ColorBox" Grid.Row="2" Grid.Column="1" Margin="0,2" SelectionChanged="Appearance_Changed"/>
+                    <TextBlock Grid.Row="3" Text="Outline" Margin="0,4"/><Slider x:Name="OutlineS" Grid.Row="3" Grid.Column="1" Minimum="0" Maximum="5" ValueChanged="Appearance_Changed"/>
+                    <TextBlock Grid.Row="4" Text="Background" Margin="0,4"/><Slider x:Name="BgS" Grid.Row="4" Grid.Column="1" Minimum="0" Maximum="100" ValueChanged="Appearance_Changed"/>
+                    <TextBlock Grid.Row="5" Text="Overall opacity" Margin="0,4"/><Slider x:Name="OpS" Grid.Row="5" Grid.Column="1" Minimum="20" Maximum="100" ValueChanged="Appearance_Changed"/>
+                    <TextBlock Grid.Row="6" Text="Max width %" Margin="0,4"/><Slider x:Name="WidthS" Grid.Row="6" Grid.Column="1" Minimum="30" Maximum="100" ValueChanged="Appearance_Changed"/>
+                    <TextBlock Grid.Row="7" Text="Vertical position" Margin="0,4"/><Slider x:Name="VertS" Grid.Row="7" Grid.Column="1" Minimum="0" Maximum="100" ValueChanged="Vertical_Changed"/>
+                </Grid>
+            </GroupBox>
+            <CheckBox x:Name="MoveCb" Content="Move mode: drag the subtitles with the mouse (untick when done)" Margin="0,6" Checked="Move_Changed" Unchecked="Move_Changed"/>
+
+            <Expander Header="Player settings and help" Margin="0,8,0,0">
+                <StackPanel Margin="0,8,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                        <TextBlock Text="VLC web port" Margin="0,4"/><TextBox x:Name="VlcPort" Grid.Column="1" Margin="0,2" TextChanged="Players_Changed"/>
+                        <TextBlock Grid.Row="1" Text="VLC web password" Margin="0,4"/><TextBox x:Name="VlcPass" Grid.Row="1" Grid.Column="1" Margin="0,2" TextChanged="Players_Changed"/>
+                        <TextBlock Grid.Row="2" Text="MPC web port" Margin="0,4"/><TextBox x:Name="MpcPort" Grid.Row="2" Grid.Column="1" Margin="0,2" TextChanged="Players_Changed"/>
+                        <TextBlock Grid.Row="3" Text="mpv pipe name" Margin="0,4"/><TextBox x:Name="MpvPipe" Grid.Row="3" Grid.Column="1" Margin="0,2" TextChanged="Players_Changed"/>
+                    </Grid>
+                    <TextBlock TextWrapping="Wrap" Margin="0,10,0,0" Foreground="#333" x:Name="HelpText"/>
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

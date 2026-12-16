@@ -1,0 +1,10 @@
+<Window x:Class="SubtitleOverlay.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" Topmost="True"
+        ShowInTaskbar="False" ShowActivated="False" ResizeMode="NoResize" SizeToContent="Height"
+        Width="1200" Title="Subtitle overlay">
+    <Border x:Name="Box" HorizontalAlignment="Center" VerticalAlignment="Top" CornerRadius="8" Padding="16,6" Visibility="Collapsed">
+        <Grid x:Name="Stack" />
+    </Border>
+</Window>
